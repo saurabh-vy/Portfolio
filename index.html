@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saurbh Vijaykumar Yadav - Web Developer Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+
+    <!-- Advanced Background Animations -->
+    <div class="bg-animation">
+        <div class="geometric-shape triangle" style="top: 10%; left: 5%;"></div>
+        <div class="geometric-shape hexagon" style="top: 20%; left: 80%;"></div>
+        <div class="geometric-shape triangle" style="top: 60%; left: 15%;"></div>
+        <div class="geometric-shape hexagon" style="top: 70%; left: 70%;"></div>
+        <div class="geometric-shape triangle" style="top: 40%; left: 50%;"></div>
+        <div class="geometric-shape hexagon" style="top: 85%; left: 30%;"></div>
+        <div class="geometric-shape triangle" style="top: 5%; left: 60%;"></div>
+        <div class="geometric-shape hexagon" style="top: 75%; left: 85%;"></div>
+    </div>
+    
+    <div class="wave-bg"></div>
+    
+    <!-- Galaxy Particle System -->
+    <div class="galaxy-particles" id="galaxyParticles"></div>
+    
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#projects">Projects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                    <li class="nav-item" id="authNav">
+                        <a class="nav-link" href="#" id="loginBtn">Login</a>
+                    </li>
+                    <li class="nav-item" id="userNav" style="display: none;">
+                        <a class="nav-link" href="/admin">Dashboard</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container hero-container">
+            <div class="bubbles">
+                <div class="bubble bubble-1"></div>
+                <div class="bubble bubble-2"></div>
+                <div class="bubble bubble-3"></div>
+                <div class="bubble bubble-4"></div>
+                <div class="bubble bubble-5"></div>
+                <div class="bubble bubble-6"></div>
+                <div class="bubble bubble-7"></div>
+                <div class="bubble bubble-8"></div>
+                <div class="bubble bubble-9"></div>
+                <div class="bubble bubble-10"></div>
+                <div class="bubble bubble-11"></div>
+                <div class="bubble bubble-12"></div>
+                <div class="bubble bubble-13"></div>
+                <div class="bubble bubble-14"></div>
+                <div class="bubble bubble-15"></div>
+            </div>
+            <div class="particles">
+                <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+                <div class="particle" style="left: 20%; animation-delay: 1s;"></div>
+                <div class="particle" style="left: 30%; animation-delay: 2s;"></div>
+                <div class="particle" style="left: 40%; animation-delay: 3s;"></div>
+                <div class="particle" style="left: 50%; animation-delay: 4s;"></div>
+                <div class="particle" style="left: 60%; animation-delay: 5s;"></div>
+                <div class="particle" style="left: 70%; animation-delay: 6s;"></div>
+                <div class="particle" style="left: 80%; animation-delay: 7s;"></div>
+                <div class="particle" style="left: 90%; animation-delay: 8s;"></div>
+                <div class="particle" style="left: 15%; animation-delay: 9s;"></div>
+                <div class="particle" style="left: 25%; animation-delay: 10s;"></div>
+                <div class="particle" style="left: 35%; animation-delay: 11s;"></div>
+                <div class="particle" style="left: 45%; animation-delay: 12s;"></div>
+                <div class="particle" style="left: 55%; animation-delay: 13s;"></div>
+                <div class="particle" style="left: 65%; animation-delay: 14s;"></div>
+                <div class="particle" style="left: 75%; animation-delay: 15s;"></div>
+                <div class="particle" style="left: 85%; animation-delay: 16s;"></div>
+                <div class="particle" style="left: 95%; animation-delay: 17s;"></div>
+            </div>
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">
+                        <span class="greeting">Hello, I'm</span>
+                        <span class="name">Saurbh Vijaykumar Yadav</span>
+                    </h1>
+                    <h2 class="hero-subtitle">Web Developer</h2>
+                    <p class="hero-tagline">I build responsive and modern websites.</p>
+                    <div class="hero-buttons">
+                        <a href="" download class="banner-btn">Download Resume</a>
+                        <a href="https://wa.me/91" class="banner-btn">Get In Touch</a>
+                    </div>
+                </div>
+                <div class="hero-skills">
+                    <div class="skills-container">
+                        <h3 class="skills-title">Technical Skills</h3>
+                        <div class="skill-category">
+                            <h4 class="skill-category-title">Frontend Development</h4>
+                            <div class="skill-tags">
+                                <span class="skill-tag">React.js</span>
+                                <span class="skill-tag">HTML5</span>
+                                <span class="skill-tag">CSS3</span>
+                                <span class="skill-tag">JavaScript</span>
+                                <span class="skill-tag">Bootstrap</span>
+                            </div>
+                        </div>
+                        <div class="skill-category">
+                            <h4 class="skill-category-title">Backend Development</h4>
+                            <div class="skill-tags">
+                                <span class="skill-tag">Node.js</span>
+                                <span class="skill-tag">Express.js</span>
+                                <span class="skill-tag">MongoDB</span>
+                                <span class="skill-tag">REST APIs</span>
+                            </div>
+                        </div>
+                        <div class="skill-category">
+                            <h4 class="skill-category-title">Tools & Technologies</h4>
+                            <div class="skill-tags">
+                                <span class="skill-tag">Git</span>
+                                <span class="skill-tag">GitHub</span>
+                                <span class="skill-tag">VS Code</span>
+                                <span class="skill-tag">Postman</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-arrow"></div>
+            </div>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about-me" class="about-me">
+        
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <!-- <div class="col-lg-4 mb-4 mb-lg-0">
+                    <div class="about-me-image text-center">
+                        <img src="image/photo.jpg" alt="Saurbh Vijaykumar Yadav" class="about-me-img img-fluid rounded" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    </div>
+                </div> -->
+                <div class="col-lg-12">
+                    <div class="about-me-content">
+                        <h2 class="mb-4">About Me</h2>
+                        <p class="about-me-description mb-3">
+                            I’m Saurabh Vijaykumar Yadav, a final-year B.E. student specializing in Electronics and Telecommunication Engineering (EXTC) from the University of Mumbai. I am an academically strong and motivated student with a strong interest in software development and modern web technologies. As a MERN Stack Developer, I enjoy creating responsive, dynamic, and user-friendly web applications that combine functionality with a clean and engaging user experience.</p>
+                        <p class="about-me-description mb-3">
+                           I am passionate about learning new technologies, solving problems, and transforming ideas into practical digital solutions. With a strong foundation in MongoDB, Express.js, React.js, and Node.js, I am continuously enhancing my development skills through projects and hands-on learning. I am eager to begin my professional career, contribute to innovative projects, and grow as a skilled full-stack developer.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="experience py-5">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Project Experience</h2>
+            </div>
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="experience-card">
+                        <div class="experience-header">
+                            <div class="experience-company">
+                                <h3 class="experience-title">Web Application Developer</h3>
+                                <h4 class="experience-company-name"></h4>
+                            </div>
+                            
+                        </div>
+                        <div class="experience-content">
+                            <h4 class="responsibility-title">Roles and Responsibilities:</h4>
+                            <ul class="responsibility-list">
+                                <li class="responsibility-item">
+                                    <i class="fas fa-code responsibility-icon"></i>
+                                    <span>Designed and developed responsive web applications using React JS, ES6+, HTML5, CSS3, and Bootstrap.</span>
+                                </li>
+                                <li class="responsibility-item">
+                                    <i class="fas fa-mobile-alt responsibility-icon"></i>
+                                    <span>Developed dynamic pages and web forms with PHP; improved mobile compatibility and UI consistency.</span>
+                                </li>
+                                <li class="responsibility-item">
+                                    <i class="fas fa-users responsibility-icon"></i>
+                                    <span>Collaborated on page layouts, implemented component-based structure, and performed basic performance optimizations.</span>
+                                </li>
+                            </ul>
+                            <div class="tech-stack">
+                                <h4 class="tech-title">Technologies Used:</h4>
+                                <div class="tech-tags">
+                                    <span class="tech-tag">React JS</span>
+                                    <span class="tech-tag">SQL</span>
+                                    <span class="tech-tag">HTML5</span>
+                                    <span class="tech-tag">CSS3</span>
+                                    <span class="tech-tag">Bootstrap</span>
+                                    <span class="tech-tag">Express Js</span>
+                                    <span class="tech-tag">JavaScript</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="skills-contact-bg">
+    <!-- Skills Section -->
+    <section id="my-skills" class="my-skills pt-5 pb-0">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">My Skills</h2>
+            </div>
+            <div class="skills-line">
+                <div class="skill-item-inline"><div class="skill-icon skill-icon-white"><i class="fab fa-html5" style="color: #E34C26;"></i></div><span class="skill-name">HTML5</span></div>
+                <div class="skill-item-inline"><div class="skill-icon skill-icon-white"><i class="fab fa-css3-alt" style="color: #1572B6;"></i></div><span class="skill-name">CSS3</span></div>
+                <div class="skill-item-inline"><div class="skill-icon skill-icon-white"><i class="fas fa-database" style="color: #007BFF;"></i></div><span class="skill-name">SQL</span></div>
+                <div class="skill-item-inline"><div class="skill-icon skill-icon-white"><i class="fab fa-js" style="color: #F7DF1E;"></i></div><span class="skill-name">JavaScript</span></div>
+                <div class="skill-item-inline"><div class="skill-icon skill-icon-white"><i class="fab fa-react" style="color: #61DAFB;"></i></div><span class="skill-name">React.js</span></div>
+                <div class="skill-item-inline"><div class="skill-icon skill-icon-white"><i class="fas fa-palette" style="color: #6F42C1;"></i></div><span class="skill-name">Canva</span></div>
+                <div class="skill-item-inline"><div class="skill-icon skill-icon-white"><i class="fab fa-figma" style="color: #F24E1E;"></i></div><span class="skill-name">Figma</span></div>
+                <div class="skill-item-inline"><div class="skill-icon skill-icon-white"><i class="fas fa-database" style="color: #4479A1;"></i></div><span class="skill-name">MySQL</span></div>
+                <div class="skill-item-inline"><div class="skill-icon skill-icon-white"><i class="fab fa-php" style="color: #777BB4;"></i></div><span class="skill-name">PHP</span></div>
+                <div class="skill-item-inline"><div class="skill-icon skill-icon-white"><i class="fab fa-wordpress" style="color: #21759B;"></i></div><span class="skill-name">WordPress</span></div>
+                <div class="skill-item-inline"><div class="skill-icon skill-icon-white"><i class="fab fa-github" style="color: #181717;"></i></div><span class="skill-name">GitHub</span></div>
+            </div>
+
+            <div id="ai-skills" class="pt-4">
+                <div class="section-header">
+                    <h2 class="section-title">AI Skills</h2>
+                </div>
+                <div class="skills-line">
+                    <div class="skill-item-inline"><div class="skill-icon skill-icon-white"><i class="fas fa-robot" style="color: #D97706;"></i></div><span class="skill-name">Claude AI</span></div>
+                    <div class="skill-item-inline"><div class="skill-icon skill-icon-white"><i class="fas fa-wand-magic-sparkles" style="color: #3B82F6;"></i></div><span class="skill-name">Cursor AI</span></div>
+                    <div class="skill-item-inline"><div class="skill-icon skill-icon-white"><i class="fas fa-wind" style="color: #06B6D4;"></i></div><span class="skill-name">Windsurf AI</span></div>
+                    <div class="skill-item-inline"><div class="skill-icon skill-icon-white"><i class="fas fa-gem" style="color: #8B5CF6;"></i></div><span class="skill-name">Gemini AI</span></div>
+                    <div class="skill-item-inline"><div class="skill-icon skill-icon-white"><i class="fas fa-comment-dots" style="color: #10A37F;"></i></div><span class="skill-name">ChatGPT</span></div>
+                    <div class="skill-item-inline"><div class="skill-icon skill-icon-white"><i class="fab fa-github" style="color: #2563EB;"></i></div><span class="skill-name">GitHub Copilot</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Me Section -->
+    <section id="contact-me" class="contact-me py-5">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Contact Me</h2>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-4 col-6">
+                    <div class="contact-card">
+                        <div class="contact-card-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h3 class="contact-card-title">Phone</h3>
+                        <p class="contact-card-info">+91 7385340846</p>
+                        <a href="" class="contact-card-link">Call Now</a>
+                    </div>
+                </div>
+                <div class="col-md-4 col-6">
+                    <div class="contact-card">
+                        <div class="contact-card-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3 class="contact-card-title">Email</h3>
+                        <p class="contact-card-info">saurabh.vksyadav@gmail.com</p>
+                        <a href="mailto:saurabh.vksyadav@gmail.com" class="contact-card-link">Send Email</a>
+                    </div>
+                </div>
+                <div class="col-md-4 col-6">
+                    <div class="contact-card">
+                        <div class="contact-card-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h3 class="contact-card-title">Location</h3>
+                        <p class="contact-card-info">Mumbai, Maharashtra, India</p>
+                        <a href="https://maps.google.com/?q=Mumbai,Maharashtra,India" target="_blank" class="contact-card-link">View Map</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contact Form -->
+            <div class="row mt-5">
+                <div class="col-lg-8 mx-auto">
+                    <div class="contact-form-card">
+                        <h3 class="text-white mb-4">Send Me a Message</h3>
+                        <form id="contactForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label text-white">Your Name</label>
+                                    <input type="text" class="form-control form-control-custom" id="contactName" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label text-white">Your Email</label>
+                                    <input type="email" class="form-control form-control-custom" id="contactEmail" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-white">Subject</label>
+                                <input type="text" class="form-control form-control-custom" id="contactSubject">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-white">Message</label>
+                                <textarea class="form-control form-control-custom" id="contactMessage" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-admin">
+                                <i class="fas fa-paper-plane"></i> Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    </section>
+    
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content d-flex justify-content-between align-items-center">
+                <div class="footer-text">
+                    <p class="mb-0">&copy; 2026 Saurbh Vijaykumar Yadav. All rights reserved.</p>
+                </div>
+                <div class="social-links d-flex gap-3">
+                    <a href="" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                    <a href="" class="social-link"><i class="fab fa-linkedin"></i></a>
+                    <a href="" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="" class="social-link"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+<script src="script.js"></script>
+
+
+</body>
+</html>

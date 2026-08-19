@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .admin-container {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+            padding: 20px;
+        }
+        
+        .admin-header {
+            background: rgba(255, 157, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 157, 0, 0.3);
+        }
+        
+        .admin-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .admin-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 157, 0, 0.2);
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #FF9D00 0%, #FFB84D 100%);
+            border-radius: 15px;
+            padding: 25px;
+            color: white;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 157, 0, 0.4);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .btn-admin {
+            background: #FF9D00;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-admin:hover {
+            background: #FF8C00;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 157, 0, 0.3);
+        }
+        
+        .btn-danger-custom {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-danger-custom:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+        }
+        
+        .btn-edit-custom {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-edit-custom:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+        }
+        
+        .table-custom {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .table-custom thead {
+            background: rgba(255, 157, 0, 0.2);
+        }
+        
+        .table-custom th {
+            color: white;
+            border: none;
+            padding: 15px;
+        }
+        
+        .table-custom td {
+            color: rgba(255, 255, 255, 0.8);
+            border: none;
+            padding: 15px;
+            vertical-align: middle;
+        }
+        
+        .table-custom tr {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .table-custom tbody tr:hover {
+            background: rgba(255, 157, 0, 0.1);
+        }
+        
+        .form-control-custom {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            border-radius: 10px;
+            padding: 12px;
+        }
+        
+        .form-control-custom:focus {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #FF9D00;
+            color: white;
+            box-shadow: 0 0 10px rgba(255, 157, 0, 0.3);
+        }
+        
+        .form-control-custom::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .nav-tabs-custom {
+            border: none;
+            margin-bottom: 20px;
+        }
+        
+        .nav-tabs-custom .nav-link {
+            color: rgba(255, 255, 255, 0.7);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-tabs-custom .nav-link:hover {
+            color: white;
+            background: rgba(255, 157, 0, 0.2);
+        }
+        
+        .nav-tabs-custom .nav-link.active {
+            background: #FF9D00;
+            color: white;
+        }
+        
+        .modal-custom {
+            background: rgba(26, 32, 44, 0.95);
+        }
+        
+        .modal-content-custom {
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+            border: 1px solid rgba(255, 157, 0, 0.3);
+            border-radius: 20px;
+        }
+        
+        .modal-header-custom {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .modal-title-custom {
+            color: white;
+        }
+        
+        .btn-close-custom {
+            filter: invert(1);
+        }
+        
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #FF9D00 0%, #FFB84D 100%);
+        }
+        
+        .login-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .login-title {
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .featured-badge {
+            background: #FF9D00;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        
+        .project-image-preview {
+            width: 100px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid rgba(255, 157, 0, 0.3);
+        }
+        
+        .sidebar {
+            background: rgba(255, 157, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            height: fit-content;
+        }
+        
+        .sidebar-link {
+            display: block;
+            color: white;
+            padding: 12px 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .sidebar-link:hover, .sidebar-link.active {
+            background: #FF9D00;
+            transform: translateX(5px);
+        }
+        
+        .sidebar-link i {
+            margin-right: 10px;
+            width: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Section -->
+    <div id="loginSection" class="login-container" style="display: none;">
+        <div class="login-card">
+            <h2 class="login-title"><i class="fas fa-lock"></i> Admin Login</h2>
+            <form id="loginForm">
+                <div class="mb-3">
+                    <label class="form-label text-white">Username</label>
+                    <input type="text" class="form-control form-control-custom" id="loginUsername" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label text-white">Password</label>
+                    <input type="password" class="form-control form-control-custom" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-admin w-100">Login</button>
+            </form>
+            <p class="text-center mt-3 text-white-50">
+                <a href="/" class="text-white-50 text-decoration-none">
+                    <i class="fas fa-arrow-left"></i> Back to Portfolio
+                </a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" class="admin-container" style="display: none;">
+        <div class="admin-header d-flex justify-content-between align-items-center">
+            <div>
+                <h1 class="text-white mb-0"><i class="fas fa-cog"></i> Admin Dashboard</h1>
+                <p class="text-white-50 mb-0">Welcome, <span id="adminUsername">Admin</span></p>
+            </div>
+            <div>
+                <a href="/" class="btn btn-admin me-2">
+                    <i class="fas fa-home"></i> View Portfolio
+                </a>
+                <button id="logoutBtn" class="btn btn-danger-custom">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-lg-2 mb-4">
+                <div class="sidebar">
+                    <a href="#" class="sidebar-link active" data-section="dashboard">
+                        <i class="fas fa-tachometer-alt"></i> Dashboard
+                    </a>
+                    <a href="#" class="sidebar-link" data-section="projects">
+                        <i class="fas fa-project-diagram"></i> Projects
+                    </a>
+                    <a href="#" class="sidebar-link" data-section="messages">
+                        <i class="fas fa-envelope"></i> Messages
+                    </a>
+                    <a href="#" class="sidebar-link" data-section="content">
+                        <i class="fas fa-edit"></i> Content
+                    </a>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-lg-10">
+                <!-- Dashboard Section -->
+                <div id="dashboardSection" class="content-section">
+                    <div class="row mb-4">
+                        <div class="col-md-4">
+                            <div class="stat-card">
+                                <div class="stat-number" id="projectCount">0</div>
+                                <div class="stat-label"><i class="fas fa-project-diagram"></i> Projects</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="stat-card">
+                                <div class="stat-number" id="messageCount">0</div>
+                                <div class="stat-label"><i class="fas fa-envelope"></i> Messages</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="stat-card">
+                                <div class="stat-number" id="userCount">0</div>
+                                <div class="stat-label"><i class="fas fa-users"></i> Users</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="admin-card">
+                        <h3 class="text-white mb-3"><i class="fas fa-chart-line"></i> Quick Stats</h3>
+                        <p class="text-white-50">Welcome to your admin dashboard. Use the sidebar to navigate through different sections.</p>
+                    </div>
+                </div>
+
+                <!-- Projects Section -->
+                <div id="projectsSection" class="content-section" style="display: none;">
+                    <div class="admin-card">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h3 class="text-white"><i class="fas fa-project-diagram"></i> Projects</h3>
+                            <button class="btn btn-admin" data-bs-toggle="modal" data-bs-target="#projectModal">
+                                <i class="fas fa-plus"></i> Add Project
+                            </button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-custom">
+                                <thead>
+                                    <tr>
+                                        <th>Image</th>
+                                        <th>Title</th>
+                                        <th>Technologies</th>
+                                        <th>Featured</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="projectsTable">
+                                    <!-- Projects will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Messages Section -->
+                <div id="messagesSection" class="content-section" style="display: none;">
+                    <div class="admin-card">
+                        <h3 class="text-white mb-4"><i class="fas fa-envelope"></i> Contact Messages</h3>
+                        <div class="table-responsive">
+                            <table class="table table-custom">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Subject</th>
+                                        <th>Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="messagesTable">
+                                    <!-- Messages will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content Section -->
+                <div id="contentSection" class="content-section" style="display: none;">
+                    <div class="admin-card">
+                        <h3 class="text-white mb-4"><i class="fas fa-edit"></i> Portfolio Content</h3>
+                        <ul class="nav nav-tabs nav-tabs-custom" id="contentTabs">
+                            <li class="nav-item">
+                                <a class="nav-link active" data-bs-toggle="tab" href="#aboutContent">About</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" data-bs-toggle="tab" href="#skillsContent">Skills</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" data-bs-toggle="tab" href="#contactContent">Contact</a>
+                            </li>
+                        </ul>
+                        <div class="tab-content mt-4">
+                            <div class="tab-pane fade show active" id="aboutContent">
+                                <label class="form-label text-white">About Section Content</label>
+                                <textarea class="form-control form-control-custom" id="aboutTextarea" rows="10"></textarea>
+                                <button class="btn btn-admin mt-3" onclick="saveContent('about')">Save About</button>
+                            </div>
+                            <div class="tab-pane fade" id="skillsContent">
+                                <label class="form-label text-white">Skills Section Content</label>
+                                <textarea class="form-control form-control-custom" id="skillsTextarea" rows="10"></textarea>
+                                <button class="btn btn-admin mt-3" onclick="saveContent('skills')">Save Skills</button>
+                            </div>
+                            <div class="tab-pane fade" id="contactContent">
+                                <label class="form-label text-white">Contact Section Content</label>
+                                <textarea class="form-control form-control-custom" id="contactTextarea" rows="10"></textarea>
+                                <button class="btn btn-admin mt-3" onclick="saveContent('contact')">Save Contact</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Project Modal -->
+    <div class="modal fade" id="projectModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content modal-content-custom">
+                <div class="modal-header modal-header-custom">
+                    <h5 class="modal-title modal-title-custom" id="projectModalTitle">Add New Project</h5>
+                    <button type="button" class="btn-close btn-close-custom" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="projectForm">
+                        <input type="hidden" id="projectId">
+                        <div class="mb-3">
+                            <label class="form-label text-white">Project Title</label>
+                            <input type="text" class="form-control form-control-custom" id="projectTitle" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-white">Description</label>
+                            <textarea class="form-control form-control-custom" id="projectDescription" rows="3" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-white">Project Image</label>
+                            <input type="file" class="form-control form-control-custom" id="projectImage" accept="image/*">
+                            <input type="hidden" id="existingImage">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-white">Project URL</label>
+                            <input type="url" class="form-control form-control-custom" id="projectUrl">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-white">GitHub URL</label>
+                            <input type="url" class="form-control form-control-custom" id="githubUrl">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-white">Technologies (comma-separated)</label>
+                            <input type="text" class="form-control form-control-custom" id="technologies" placeholder="React, Node.js, MongoDB">
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="featuredProject">
+                                <label class="form-check-label text-white" for="featuredProject">
+                                    Featured Project
+                                </label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer modal-header-custom">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-admin" onclick="saveProject()">Save Project</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Message Modal -->
+    <div class="modal fade" id="messageModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content modal-content-custom">
+                <div class="modal-header modal-header-custom">
+                    <h5 class="modal-title modal-title-custom">Message Details</h5>
+                    <button type="button" class="btn-close btn-close-custom" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="messageDetails"></div>
+                </div>
+                <div class="modal-footer modal-header-custom">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
